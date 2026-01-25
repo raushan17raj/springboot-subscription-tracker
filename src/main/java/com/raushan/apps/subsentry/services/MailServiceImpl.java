@@ -1,11 +1,13 @@
 package com.raushan.apps.subsentry.services;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 public class MailServiceImpl implements MailService {
 
@@ -25,9 +27,9 @@ public class MailServiceImpl implements MailService {
             message.setSubject(subject);
             message.setText(body);
             mailSender.send(message);
-            System.out.println("Email sent successfully to " + to); // Basic logging
+            log.info("Email sent successfully to {}", to);
         } catch (Exception e) {
-            System.err.println("Error sending email to " + to + ": " + e.getMessage());
+            log.error("Error sending email to {}: {}", to, e.getMessage());
         }
     }
 }

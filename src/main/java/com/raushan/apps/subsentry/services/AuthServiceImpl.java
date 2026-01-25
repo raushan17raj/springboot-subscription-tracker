@@ -8,6 +8,7 @@ import com.raushan.apps.subsentry.exception.ApiException;
 import com.raushan.apps.subsentry.repositories.RoleRepository;
 import com.raushan.apps.subsentry.repositories.UserRepository;
 import com.raushan.apps.subsentry.security.JwtTokenProvider;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Service;
 import java.util.HashSet;
 import java.util.Set;
 
+@Slf4j
 @Service
 public class AuthServiceImpl implements AuthService {
 

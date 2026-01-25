@@ -5,6 +5,7 @@ import com.raushan.apps.subsentry.dto.LoginRequest;
 import com.raushan.apps.subsentry.dto.SignupRequest;
 import com.raushan.apps.subsentry.services.AuthService;
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -49,12 +51,12 @@ public class AuthController {
      */
     @PostMapping("/register")
     public ResponseEntity<?> signup(@Valid @RequestBody SignupRequest signUpRequest){
-        System.out.println("Received registration request for: " + signUpRequest.getEmail()); // Basic logging
+        log.info("Received registration request for: {} ", signUpRequest.getEmail());
 
         // Call the service to register the user (handles hashing etc.)
         String message = authService.register(signUpRequest);
 
-        System.out.println("Registration result: " + message); // Basic logging
+        log.info("Regestration result - {}", message);
 
         // Return success message with a 201 CREATED status
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("message", message));
